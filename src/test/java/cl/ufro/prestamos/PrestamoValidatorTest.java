@@ -17,7 +17,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 class PrestamoValidatorTest {
 
-    /** "Hoy" fijo para que las pruebas no dependan del día en que se ejecutan. */
     private static final Clock HOY_30_NOVIEMBRE =
             Clock.fixed(Instant.parse("2026-11-30T12:00:00Z"), ZoneOffset.UTC);
 
@@ -31,8 +30,6 @@ class PrestamoValidatorTest {
     private void assertUnicoError(String cadena, String campo, String mensaje) {
         assertEquals(List.of(new ErrorCampo(campo, mensaje)), validator.validar(cadena));
     }
-
-    // ---------- Estructura de la cadena ----------
 
     @Test
     @DisplayName("Acepta el ejemplo de solicitud válida del enunciado")
@@ -53,7 +50,7 @@ class PrestamoValidatorTest {
         assertUnicoError(cadena, "cadena", "La cadena debe contener exactamente 5 campos");
     }
 
-    // ---------- Regla 1: codigo_libro ----------
+    // - Regla 1: codigo_libro -
 
     @ParameterizedTest
     @ValueSource(strings = {"INF-0042", "MAT-0107"})
@@ -77,7 +74,7 @@ class PrestamoValidatorTest {
                 "codigo_libro", "Código no encontrado en el catálogo");
     }
 
-    // ---------- Regla 2: rut_usuario ----------
+    // - Regla 2: rut_usuario -
 
     @ParameterizedTest
     @ValueSource(strings = {"20.345.678-6", "12.345.670-K", "15.432.102-0"})
@@ -102,7 +99,7 @@ class PrestamoValidatorTest {
                 "rut_usuario", "Dígito verificador incorrecto");
     }
 
-    // ---------- Regla 3: tipo_usuario ----------
+    // - Regla 3: tipo_usuario -
 
     @ParameterizedTest
     @ValueSource(strings = {"estudiante", "docente", "funcionario"})
@@ -119,7 +116,7 @@ class PrestamoValidatorTest {
                 "tipo_usuario", "Tipo de usuario no válido");
     }
 
-    // ---------- Regla 4: fecha_prestamo ----------
+    // - Regla 4: fecha_prestamo -
 
     @ParameterizedTest
     @CsvSource({
@@ -147,7 +144,7 @@ class PrestamoValidatorTest {
                 "fecha_prestamo", "La fecha de préstamo no puede ser posterior a la fecha actual");
     }
 
-    // ---------- Regla 5: fecha_devolucion ----------
+    // - Regla 5: fecha_devolucion -
 
     @ParameterizedTest
     @CsvSource({
@@ -188,7 +185,7 @@ class PrestamoValidatorTest {
                 "fecha_devolucion", "La fecha de devolución debe ser posterior a la fecha de préstamo");
     }
 
-    // ---------- Combinación de reglas ----------
+    // - Combinación de reglas -
 
     @ParameterizedTest
     @CsvSource({
