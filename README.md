@@ -68,12 +68,16 @@ El reporte de JaCoCo queda en `target/site/jacoco/index.html`.
 
 | Métrica | Antes | Después |
 | --- | --- | --- |
-| Bugs | | |
-| Vulnerabilidades | | |
-| Cobertura | | |
-| Code Smells | | |
+| Bugs | 0 | 0 |
+| Vulnerabilidades | 0 | 0 |
+| Cobertura | 96,7 % | 100 % |
+| Code Smells | 0 | 0 |
+
+El análisis inicial no reportó bugs, vulnerabilidades ni code smells. Las mejoras se enfocaron en las 4 líneas y la condición que SonarQube marcó sin cobertura.
 
 ### Cambios realizados en `feature/SonarQube`
 
 | Commit | Problema reportado por SonarQube | Cambio realizado |
 | --- | --- | --- |
+| 9b266bc | 2 líneas y 1 condición sin cubrir en `CatalogoLibros` (líneas vacías del CSV y error de lectura) | Se agregó `CatalogoLibrosTest` con una prueba para cada caso |
+| ef09181 | 2 líneas sin cubrir en `PrestamosApplication` (método `main`) | Se agregó `PrestamosApplicationTest`, que verifica el arranque de la aplicación |
